@@ -30,7 +30,7 @@ export function SiteShell(handle: Handle<{ children?: RemixNode }>) {
           <span>
             Prerendered notes ·{" "}
             <a
-              href="https://github.com/marfillaster/marfillaster.github.io"
+              href="https://github.com/marfillaster/blog"
               className="hover:text-foreground hover:underline underline-offset-4"
               target="_blank"
               rel="noopener noreferrer"

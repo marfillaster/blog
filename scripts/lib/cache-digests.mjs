@@ -151,9 +151,6 @@ export async function computeDigests(repoRoot, epoch) {
   const assets = {};
   for (const path of await listFiles(publicDir)) {
     const pathname = `/${posixPath(path, publicDir)}`;
-    if (pathname === "/.nojekyll") {
-      continue;
-    }
     assets[pathname] = digest(await readFile(path));
   }
 

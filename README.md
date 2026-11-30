@@ -1,6 +1,6 @@
 # marfillaster · notes
 
-Remix 3 blog served by a Cloudflare Worker at https://blog.homestack.space/ — a sister-blog umbrella for long-running experiments. The repo is still the `marfillaster/marfillaster.github.io` user-site repo for historical reasons; only the hosting moved.
+Remix 3 blog served by a Cloudflare Worker at https://blog.homestack.space/ — a sister-blog umbrella for long-running experiments.
 
 Routes:
 
