@@ -119,7 +119,7 @@ The measured year saved ₱122,945. The import rate has risen 22% since December
 
 That is shorter than October's ~6.5 years. November's import rate rose ₱0.80 and the feed-in credit ₱0.44, widening the import/export spread from ₱6.64 to ₱7.00/kWh, and each stored kWh is worth that spread. The measured-year figure is higher than today's because December and January paid no export credit, which made every stored kWh worth the full import rate. The panels carry most of the return either way, and the battery remains justified over its life.
 
-Payback is measured against a 25+ year panel lifespan. The ₱400,000 is the total invested figure including financing cost; hardware-only cost would yield a shorter payback.
+Payback is measured against a 25+ year panel lifespan. The system was financed with a credit card credit-to-cash loan, and the ₱400,000 is the total invested figure including that financing cost; hardware-only cost would yield a shorter payback.
 
 ## Key Metrics
 
