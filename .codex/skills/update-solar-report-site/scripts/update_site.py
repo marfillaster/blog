@@ -916,14 +916,29 @@ def build_og_image(sections: dict[str, str], period_long: str, repo_root: Path) 
     generation, _ = parse_projected_generation(sections["Annual Projection"])
 
     stats = [
-        (bill_pct, "annual bill cut"),
+        (generation, "in year one"),
+        (bill_pct, "bill cut"),
         (payback_label, "payback"),
-        (generation, "year-1 generation"),
     ]
     period_dash = period_long.replace(" to ", " – ")
     og_path = repo_root / "public" / "solar-report" / "og-image.png"
     og_path.parent.mkdir(parents=True, exist_ok=True)
-    render_og_image(og_path, period_dash, system_label, location, stats)
+    monthly = parse_monthly_generation(sections.get("Appendix", ""))
+    render_og_image(og_path, period_dash, system_label, location, stats, monthly or None)
+
+
+# Rows of the Appendix "Capacity Factor" table: | Dec 2025 | 16.5 | ...
+_CAPACITY_ROW_RE = re.compile(r"(?m)^\|\s*([A-Z][a-z]{2}) \d{4}\s*\|\s*([\d.]+)\s*\|")
+
+
+def parse_monthly_generation(appendix: str) -> list[tuple[str, float]]:
+    """Average daily kWh per month from the Capacity Factor table, newest 12."""
+    marker = "### Capacity Factor"
+    if marker not in appendix:
+        return []
+    block = appendix.split(marker, 1)[1].split("\n### ", 1)[0]
+    rows = [(m.group(1)[0], float(m.group(2))) for m in _CAPACITY_ROW_RE.finditer(block)]
+    return rows[-12:]
 
 
 def build_site(source: Path, repo_root: Path) -> list[str]:
