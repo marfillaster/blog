@@ -1,74 +1,77 @@
 ---
 feed: false
 href: "/solar-report/full-report"
-eyebrow: "Full report · 2026-10"
+eyebrow: "Full report · 2026-11"
 title: "Full residential 6.5 kWp solar performance report — Cavite, Philippines"
 description: >-
   Full hourly-data analysis of a 6.5 kWp / 14.3 kWh / 8 kW residential solar-plus-battery system in Cavite, Philippines: generation, self-sufficiency, recommendations, bill impact, ROI, battery health, and projections.
 datePublished: "2026-05-01"
-dateModified: "2026-11-01"
+dateModified: "2026-12-02"
 category: "Home & Energy"
 ---
 
 # Solar System Recommendations
 
-Based on analysis of solar data from December 2025 – October 2026 (334 days).
+Based on analysis of solar data from December 2025 – November 2026 (364 days).
 
 ## Executive Summary
 
-October generation held level with September at ~22.0 kWh/day, but consumption rose ~12% to **~41.1 kWh/day**, the highest monthly average in the dataset. Grid import reached ~597 kWh, also a dataset high, and self-sufficiency fell ~5 points to **~53.2%**, second only to August's flood month. The month's saving came to **~₱11,382** at ₱16.78/kWh, up on September only because load was higher. Export was zero for the second month running.
+The first full measured year is complete. Between December 2025 and November 2026 the system generated **~8,131 kWh**, covered **~62.6%** of a ~12,335 kWh load, and saved **₱122,945** at the rates in effect each month, recovering ~31% of the ₱400,000 invested. Priced at today's ₱17.58/₱10.58 tariff, the same year is worth **~₱139,086**, a 64% cut in the bill. The remaining ₱277,055 takes **~2.0 years** at that rate, for a total payback of **~3.0 years**.
 
-Two things drove the rise. Ordinary-day load climbed ~3.9 kWh/day, spread across most hours rather than in one block, and the overnight floor reached **~1,057 W**, the highest of any month, above April's ~1,024 W. Charging days rose to nine, and charging still starts at 06:00 before the array produces anything.
+November reversed October's load rise. Consumption fell ~20% to **~32.7 kWh/day**, the overnight floor dropped from ~1,057 W to **~800 W**, and self-sufficiency recovered ~9 points to **~62.4%** while generation eased ~6% to ~20.7 kWh/day. The month saved ₱10,780 at a new ₱17.58/kWh import rate, and the grid bill fell to ₱6,481 from ₱10,023.
 
-No PV anomalies were flagged and the battery is healthy, with October's round-trip efficiency at ~99.6% once month-boundary carry-over is accounted for. The system remains on a **~3.0-year payback** on ₱400,000 (~2.1 years remaining), cutting the annual bill ~64%. The overnight floor is the largest addressable saving, and it has now risen two months in a row.
+Charging has moved to midday: four of six November sessions ran between 11:00 and 15:00. The battery has held a ~20% floor since October 16, against ~10% from June to mid-October. Nov 30 produced only ~3.8 kWh. Its readings are complete and output stayed low across the whole daylight window. The overnight floor remains the largest addressable saving at ~₱15,400/year per 100 W.
 
-The system avoids **~5.3 tonnes of CO₂ a year**.
+The system avoided **~5.3 tonnes of CO₂** over the measured year.
 
 ## System Profile
 
 - **PV capacity**: 6.5 kWp, inverter: 8 kW AC (DC/AC ratio: 0.81 — inverter substantially oversized, large expansion headroom)
-- **Battery**: 14.3 kWh nominal, ~14.1 kWh usable estimated (operating SOC range ~17%–76%)
-- **EV/PHEV**: PHEV present; charging detected on 51 of 334 days, 9 of them in October
-- **Tariff**: Flat — ₱16.78/kWh import (current, effective October 2026); past months billed at their then-current rate (see monthly table)
-- **Feed-in tariff**: ₱10.14/kWh export credit (~60% of import rate)
+- **Battery**: 14.3 kWh nominal, ~14.1 kWh usable estimated; discharge floor ~20% since 2026-10-16 (~10% from June to mid-October)
+- **EV/PHEV**: PHEV present; charging detected on 57 of 364 days (4 in November, plus two sessions below the detection threshold)
+- **Tariff**: Flat — ₱17.58/kWh import (current, effective November 2026); past months billed at their then-current rate (see monthly table)
+- **Feed-in tariff**: ₱10.58/kWh export credit (~60% of import rate)
 - **Location**: Cavite, Philippines — tropical, ~14.4°N
 
 ## Alerts
 
-### Battery Alerts
+### PV Generation Alerts
 
-- **2026-10-18**: round-trip efficiency ~80% on 5.0 kWh charged and 4.0 kWh discharged — a single shallow cycle on a ~19.9 kWh generation day, right at the flag threshold.
+**Action required:** On 2026-11-30, PV generation was 3.8 kWh against an expected ~21.0 kWh (82% below baseline). All 24 hours carry a full set of readings. Output was present all day but low: ~0.87 kW at 08:00, then ~0.2–0.6 kW through 16:00, with no abrupt cut-off. Heavy overcast produces that shape; an inverter trip or breaker fault would show output stopping partway through the day. The battery stayed at 21–24% all day. If there was no heavy cloud that day, check the inverter logs and error codes for 2026-11-30.
 
-This is the only flag in October, against two in September, bringing the total to six in 334 days (2026-03-17, 2026-05-17, 2026-08-01, 2026-09-15, 2026-09-23, 2026-10-18). Every one has been a low-throughput day where a partial cycle makes the daily ratio unreliable, and October's month-level efficiency is normal. No BMS check is indicated.
+| Date | Daily PV (kWh) | Expected (kWh) | Deviation |
+|---|---|---|---|
+| 2026-11-20 | 12.1 | ~22.2 | -45% |
+
+Nov 20 has the same all-day shape at a milder depth, and the nine days after it averaged ~21.8 kWh. Nov 30 is the last day in the dataset, so December's export will show whether output recovered.
 
 ## Recommendations
 
-### 1. Meter and cut the overnight load floor (highest impact)
+### 1. Meter the overnight load floor (highest impact)
 
-The household drew ~1,057 W through the small hours of October (01:00–05:00), up from ~893 W in September and ~738 W in August, and well above the ~815 W dataset average. It is now the highest floor in the dataset. The battery reached its 10–11% floor on 14 of 31 days, and grid import between midnight and 06:00 averaged ~6.4 kWh per night, up from ~5.3 kWh in September.
+The household drew ~800 W through the small hours of November (01:00–05:00), down from ~1,057 W in October and back to the ~810 W dataset average. Grid import between midnight and 06:00 fell to ~4.5 kWh per night from ~6.4 kWh. Part of October's figure was overnight charging: on ordinary days alone the October floor was ~949 W, so ordinary-day overnight load fell ~150 W. The floor rose in September and October and fell in November with no recorded change in the household. That pattern fits loads that respond to conditions, such as air conditioning on warm nights, but metering is needed to confirm it.
 
-The 01:00–05:00 floor alone was ~5.3 kWh per night, ~164 kWh across the month, or ~₱2,750. Annualised, every 100 W removed is ~2.4 kWh/day and **~₱14,700/year** at ₱16.78/kWh. Removing 350 W, which would bring the floor back to where it sat from December to March (~670–740 W), is ~₱51,400/year and would bring the remaining payback from ~2.1 years to ~1.2.
+The 01:00–05:00 floor was still ~4.0 kWh per night, ~120 kWh in November, or ~₱2,110. Every 100 W removed is ~2.4 kWh/day and **~₱15,400/year** at ₱17.58/kWh. Bringing the floor to ~700 W, where it sat from December to March (~660–740 W), would shorten the remaining payback from ~2.0 years to ~1.8.
 
-The floor tracked the hot months through April and May, eased through the wet season, and has now risen two months in a row without April's heat. That pattern points to something added or running longer since August rather than weather. Identifying it needs measurement: a plug-in power meter moved around the house over a week, or a clamp meter on individual circuits. Start with whatever runs overnight that did not in August: air conditioners and their thermostat settings, anything that runs a compressor or a motor, and anything newly left on standby.
+Identifying what makes up the floor needs measurement: a plug-in power meter moved around the house over a week, or a clamp meter on individual circuits. Start with air-conditioner thermostat settings and run times overnight, then anything with a compressor or motor, then standby loads. October's ordinary-day ~949 W is the reference for what the overnight load can reach without charging.
 
-### 2. Start charging at 09:00, not 06:00
+### 2. Keep charging at midday
 
-Charging days averaged ~53.4 kWh of load in October against ~22.9 kWh of generation, and drew ~30.6 kWh from the grid each, up from ~26.2 kWh in September. Across the dataset the battery reaches evening at ~21% SOC on charging days against ~43% on ordinary days, and the average daily peak grid draw is ~6.0 kW against ~1.9 kW.
+November's charging moved to the generation window. Of six sessions, four ran 11:00–15:00 (Nov 7, 12, 19, 23), one ran 16:00–19:00 (Nov 2), and one ran 06:00–08:00 (Nov 10). Sessions now draw ~7 kW for two to three hours (~18–20 kWh each), against ~3.4–3.7 kW of average midday generation in November, so even a midday session pulls roughly half its energy from the battery or the grid. Charging-day import fell to ~24.4 kWh from ~29.6 kWh in October, mostly because each charging day used less energy (~48.3 against ~52.5 kWh).
 
-The 06:00 start has not changed. October's charging days drew ~1.4–1.7 kW above an ordinary day at 06:00–07:00, when the array produces ~0.3–1.0 kW and the battery is at or near its floor. The largest block ran 13:00–17:00 (up to ~2.1 kW extra at 13:00), and further draws appeared at 21:00 (~1.5 kW) and 01:00–02:00 (~0.7–0.8 kW), so some sessions ran overnight. Moving the start to ~09:00 and finishing by ~14:00 puts the session against the peak generation window.
-
-The financial gain is modest. With the feed-in credit at ~60% of import, moving a kWh from grid import to self-consumption is worth ~₱6.64, and on charging days the array rarely has surplus to give. The larger benefit is keeping the battery from being drained before the evening peak. Set the EVSE or in-cabin scheduler to start ~09:00 and stop by ~14:00, and avoid starting sessions late in the evening.
+With export near zero, timing has little effect on cost from September to January: the array's output is used either way, and import is set by how much is charged. The timing matters in the surplus months. February and March exported ~214 kWh between them at the feed-in rate. A midday session in those months absorbs that surplus at the import rate, which is worth ₱7.00/kWh at today's tariff, ~₱1,500 a year. Keep sessions inside 09:00–15:00, and avoid the 06:00 and late-afternoon starts, which land on a battery near its floor.
 
 ### 3. Recognise that generation, not storage, is the constraint
 
-On October charging days the array made ~22.9 kWh against ~53.4 kWh of load; on ordinary days, ~21.6 kWh against ~36.1 kWh. The battery peaked at 99% on one day (Oct 25) and averaged a ~66% daily peak, and export was zero for the month. A larger battery would have had nothing more to charge with. Avoidable import, the ceiling on what better battery scheduling could recover, is ~1.2 kWh/day, ~₱7,350/year, and that is an upper bound.
+On November ordinary days the array made ~20.3 kWh against ~30.3 kWh of load. On charging days it made ~23.4 kWh against ~48.3 kWh. The battery reached 100% on two days (Nov 5–6) and averaged a ~76% daily peak, and export totalled 2.3 kWh, the first since August. Avoidable import, the ceiling on what better battery scheduling could recover, is ~1.1 kWh/day, ~₱7,060/year, and that is an upper bound.
 
-The inverter has room for more generation: peak output has never exceeded 5.44 kW against an 8 kW AC rating (68%), with zero clipping hours in 334 days and a DC/AC ratio of 0.81. Roughly 3–4 kWp could be added before the inverter becomes the limit. No roof expansion is assumed here, so nothing is modelled.
+The inverter has room for more generation: peak output has never exceeded 5.44 kW against an 8 kW AC rating (68%), with zero clipping hours in 364 days and a DC/AC ratio of 0.81. Roughly 3–4 kWp could be added before the inverter becomes the limit. No roof expansion is assumed here, so nothing is modelled.
 
 ### Not Recommended
 
-- **Grid-charging the battery off-peak**: the tariff is flat at ₱16.78/kWh around the clock, so there is no cheap window to arbitrage. Grid-charging would only add round-trip losses.
-- **A second battery**: export totals ~311 kWh across 334 days (~0.9 kWh/day) and has been zero for two months. There is almost nothing spare to store.
+- **Grid-charging the battery off-peak**: the tariff is flat at ₱17.58/kWh around the clock, so there is no cheap window to arbitrage. Grid-charging would only add round-trip losses.
+- **A second battery**: export totalled ~313 kWh across 364 days (~0.9 kWh/day), and ~214 kWh of that came in February and March. There is almost nothing spare to store for the rest of the year.
+- **Lowering the discharge floor back to ~10%**: the battery cycles the same energy either way when the array's output is fully used. In November the higher floor cost only the 2.3 kWh exported, ~₱16, and it keeps ~1.4 kWh more in reserve for outages.
 
 ## Bill Impact
 
@@ -86,29 +89,35 @@ The inverter has room for more generation: peak output has never exceeded 5.44 k
 | Jul 2026 | 16.00 | ₱18,001 | ₱6,038 | ₱166 | ₱12,129 |
 | Aug 2026 | 16.75 | ₱15,302 | ₱7,371 | ₱217 | ₱8,148 |
 | Sep 2026 | 16.71 | ₱18,439 | ₱7,674 | ₱0 | ₱10,765 |
-| **Oct 2026** | **16.78** | **₱21,405** | **₱10,023** | **₱1** | **₱11,382** |
+| Oct 2026 | 16.78 | ₱21,405 | ₱10,023 | ₱1 | ₱11,382 |
+| **Nov 2026** | **17.58** | **₱17,236** | **₱6,481** | **₱24** | **₱10,780** |
+| **12 months** | | **₱193,330** | **₱72,843** | **₱2,456** | **₱122,945** |
 
-Each month is billed at the rate in effect that month. October's ₱11,382 saving is ~₱600 above September's, but generation barely moved; the higher figure comes from the solar offsetting a larger load at a slightly higher rate. The grid bill rose to ₱10,023, the highest in the dataset by ~₱2,350, because load grew to ~1,276 kWh, up ~172 kWh on September, while generation rose only ~29 kWh.
+Each month is billed at the rate in effect that month. November's import rate rose ₱0.80 to ₱17.58, the largest rise since April, and the feed-in credit rose ₱0.44 to ₱10.58. November's ₱10,780 saving is ~₱600 below October's because the array offset a smaller load. The grid bill fell to ₱6,481, the lowest since July, as import dropped ~229 kWh to ~369 kWh.
 
-- Estimated annual bill without solar: ₱208,217
-- Estimated annual bill with solar: ₱77,813
-- **Annual bill reduction: ₱133,849 (64%)**
+The measured year saved ₱122,945. The import rate has risen 22% since December 2025, so the same year priced at today's tariff is worth more:
 
-The annual figures are projected at today's ₱16.78/₱10.14 tariff.
+- Measured-year bill without solar at ₱17.58: ₱216,853
+- Measured-year bill with solar at ₱17.58, less ₱10.58 export credit: ₱77,766 (₱81,079 import, ₱3,313 credit)
+- **Annual bill reduction: ₱139,086 (64%)**
+
+`analyze.py`'s seasonal projection at the same tariff gives ₱139,469, within 0.3% of the measured year.
 
 ## ROI Estimate
 
 | Metric | With Battery | Without Battery |
 |---|---|---|
 | System cost | ₱400,000 | ₱300,000 |
-| Estimated annual savings (year 1) | ₱133,849 | ₱118,368 |
-| **Simple payback** | **3.0 years** | **2.5 years** |
-| Remaining payback | 2.1 years | 1.6 years |
-| 25-year lifetime savings | ₱3,152,941 | ₱2,788,275 |
+| Saved in the measured year (rates then in effect) | ₱122,945 | ₱103,352 |
+| Measured year at today's tariff | ₱139,086 | ₱122,772 |
+| Recovered to date | 31% | 34% |
+| **Remaining payback at today's tariff** | **~2.0 years** | **~1.6 years** |
+| **Simple payback** | **~3.0 years** | **~2.6 years** |
+| 25-year lifetime savings (0.5%/yr degradation, today's tariff) | ₱3,276,314 | ₱2,892,002 |
 
-**Battery incremental ROI**: the battery (~₱100,000 of the total) adds ~₱15,500/year over the panels-only case by shifting ~8.0 kWh/day of discharge from export at ₱10.14 to self-consumption displacing ₱16.78 import. Standalone battery payback is **~6.5 years** against a ~28-year projected cycle life.
+**Battery incremental ROI**: the battery (~₱100,000 of the total) added ₱19,593 over the panels-only case in the measured year, and is worth ~₱16,315/year at today's tariff. It shifts ~8.0 kWh/day of discharge from export at ₱10.58 to self-consumption displacing ₱17.58 import. Standalone battery payback is **~6.1 years** against a ~28-year projected cycle life.
 
-That is longer than last month's ~5.9 years, and the cause is again the tariff. The feed-in credit rose ₱0.49 to ₱10.14 while the import rate rose only ₱0.07, narrowing the import/export spread from ₱7.06 to ₱6.64/kWh. Each stored kWh is worth that spread, so a better-paid export shrinks the battery's share of the return. The panels carry most of it either way, and the battery remains justified over its life.
+That is shorter than October's ~6.5 years. November's import rate rose ₱0.80 and the feed-in credit ₱0.44, widening the import/export spread from ₱6.64 to ₱7.00/kWh, and each stored kWh is worth that spread. The measured-year figure is higher than today's because December and January paid no export credit, which made every stored kWh worth the full import rate. The panels carry most of the return either way, and the battery remains justified over its life.
 
 Payback is measured against a 25+ year panel lifespan. The ₱400,000 is the total invested figure including financing cost; hardware-only cost would yield a shorter payback.
 
@@ -116,69 +125,70 @@ Payback is measured against a 25+ year panel lifespan. The ₱400,000 is the tot
 
 | Metric | Non-EV Days | EV Days |
 |---|---|---|
-| Daily PV generation | ~22.1 kWh | ~24.8 kWh |
-| Daily consumption | ~31.0 kWh | ~50.5 kWh |
-| Daily grid import | ~10.3 kWh | ~25.8 kWh |
-| Daily grid export | ~1.1 kWh | ~0.2 kWh |
+| Daily PV generation | ~21.9 kWh | ~24.6 kWh |
+| Daily consumption | ~30.9 kWh | ~50.1 kWh |
+| Daily grid import | ~10.3 kWh | ~25.7 kWh |
+| Daily grid export | ~1.0 kWh | ~0.2 kWh |
 | Evening SOC | ~43% | ~21% |
 
-- Self-consumption rate: ~94.7% across the dataset — 98.9% (Sep), 99.7% (Oct)
-- Self-sufficiency: 58.4% (Sep), 53.2% (Oct) — October is the second-lowest month, above only August
-- Grid export is concentrated at 12:00–15:00 once the battery is full; September and October had no such window, and no export
-- Battery drains from ~50% to ~20% overnight on ordinary days (~30 points); in October it reached its 10–11% floor on 14 days and ended the month at 21%
-- Charging days generate slightly *more* than ordinary days (~24.8 vs ~22.1 kWh) — charging clusters on better-weather days, which flatters the charging-day PV figure
-- Ordinary-day load (~31.0 kWh) exceeds generation (~22.1 kWh), giving a PV/load ratio of 0.71 across the dataset, down from 0.73
+- Self-consumption rate: ~95.0% across the measured year — 99.7% (Oct), 98.4% (Nov)
+- Self-sufficiency: 62.6% across the measured year — 53.2% (Oct), 62.4% (Nov)
+- Grid export is concentrated at 12:00–15:00 once the battery is full; November exported 2.3 kWh at 13:00–14:00 on Nov 5, 6 and 25
+- Battery drains from ~47% to ~19% overnight on ordinary days (~27 points); in November it reached its ~20% floor every day and ended the month at 24%
+- Charging days generate slightly *more* than ordinary days (~24.6 vs ~21.9 kWh) — charging clusters on better-weather days, which flatters the charging-day PV figure
+- Ordinary-day load (~30.9 kWh) exceeds generation (~21.9 kWh), giving a PV/load ratio of 0.71 across the year
 
 ### Hourly Patterns
 
 - Peak generation runs 09:00–14:00, with output topping out at 5.44 kW (2026-03-15, 12:00) — 84% of panel nameplate, 68% of inverter capacity
-- Ordinary-day load peaks around midday to mid-afternoon (~1.8–2.0 kW) and again in the evening, while the overnight floor sits at ~815 W on the dataset average and ~1,057 W in October
-- October's ordinary-day load ran above September's in most hours, by the most at 06:00 (~450 W) and 14:00 (~440 W), and by ~350–390 W at 18:00–19:00
-- Charging draw appears across 06:00–22:00 and, in October, at 01:00–02:00 as well; the 06:00–07:00 block lands before meaningful generation
-- Overnight import runs from roughly 18:00 through 06:00, when the battery is exhausted and generation is zero
+- Ordinary-day load peaks around midday to mid-afternoon (~1.8–2.0 kW) and again in the evening, while the overnight floor sits at ~810 W on the yearly average and ~800 W in November
+- November's ordinary-day load ran below October's in nearly every hour, by the most at 16:00–20:00 (~380–750 W, peaking at 19:00). The only rise, at 07:00–08:00, comes from the Nov 10 charging session, which falls below the detection threshold and counts as an ordinary day
+- November charging ran mostly at 11:00–15:00, adding up to ~5.2 kW at 13:00 on the charging-day average; sessions draw ~7 kW above household load
+- Overnight import runs from roughly 18:00 through 06:00, when the battery is at its floor and generation is zero
 - Peak grid draw across the whole dataset was 9.1 kW on 2026-05-15 at 18:00, on an ordinary day — an evening coincidence of household loads, not charging
 
 ### Weekday vs Weekend
 
-Weekday and weekend consumption are similar (~30.8 vs ~31.5 kWh/day, 66% vs 68% self-sufficiency). Weekend load runs ~250 W higher at 11:00 and 15:00, when occupants are home and generation is at its peak, so load-shifting is more practical at weekends; weekday gains need timer-based automation instead.
+Weekday and weekend consumption are similar (~30.7 vs ~31.4 kWh/day, 66% vs 68% self-sufficiency). Weekend load runs ~210–290 W higher at 10:00–11:00 and 15:00, when occupants are home and generation is at its peak, so load-shifting is more practical at weekends; weekday gains need timer-based automation instead.
 
 ### Peak Demand
 
 - Peak grid draw: 9.1 kW on 2026-05-15 at 18:00 (ordinary day)
-- Average daily peak: ~1.9 kW (ordinary), ~6.0 kW (charging days)
+- Average daily peak: ~1.9 kW (ordinary), ~6.1 kW (charging days)
 - Peak PV output: 5.4 kW on 2026-03-15 at 12:00 (68% of inverter capacity)
-- No inverter limiting observed at any point in 334 days
+- No inverter limiting observed at any point in 364 days
 
 ## System Size Assessment
 
 No roof expansion is assumed in this report.
 
-### PV Array (6.5 kWp): correctly sized for base load, short in the wet season and as load grows
+### PV Array (6.5 kWp): correctly sized for base load, short in the wet season and on charging days
 
 - Peak output reached 5,436 W (84% of nameplate, 68% of inverter capacity)
-- Zero clipping hours against either panel nameplate or inverter AC rating across 334 days
-- Peak sun hours ranged from 2.4/day (August) to 4.3/day (April–May); dataset average 3.46
+- Zero clipping hours against either panel nameplate or inverter AC rating across 364 days
+- Peak sun hours ranged from 2.4/day (August) to 4.3/day (April–May); yearly average 3.44
 - Ordinary-day PV/load ratio is 0.71 — generation covers roughly 70% of an ordinary day's consumption
-- On charging days the array covers ~49% of load (~24.8 kWh against ~50.5 kWh) — the deficit is generation, not timing or storage
-- October's ~22.0 kWh/day covered ~53% of a ~41.1 kWh/day load, against ~59% in September
+- On charging days the array covers ~49% of load (~24.6 kWh against ~50.1 kWh) — the deficit is generation, not timing or storage
+- November's ~20.7 kWh/day covered ~63% of a ~32.7 kWh/day load, against ~53% in October
 
 ### Battery (14.3 kWh): adequate, and not the bottleneck
 
-- Ordinary days: ~8.3 kWh charged, ~8.0 kWh discharged, ~57% cycle depth
-- Charging days: ~57% cycle depth, emptying every evening because generation runs out before the battery fills
-- October: ~212 kWh charged, peak SOC 99% on one day, average daily peak ~66% — extra capacity would have sat mostly empty
-- Round-trip efficiency ~95–99% once month-boundary carry-over is accounted for
-- Avoidable import averages ~1.2 kWh/day (~385 kWh total), bounding what better scheduling could recover
+- Ordinary days: ~8.3 kWh charged, ~8.0 kWh discharged, ~56% cycle depth
+- Charging days: ~56% cycle depth, emptying every evening because generation runs out before the battery fills
+- November: ~229 kWh charged, peak SOC 100% on two days, average daily peak ~76% — extra capacity would have sat mostly empty
+- Round-trip efficiency ~95–99.6% once month-boundary carry-over is accounted for
+- Avoidable import averages ~1.1 kWh/day (~404 kWh over the year), bounding what better scheduling could recover
 
 ### Verdict
 
-The system is well-sized for the load it was bought for, and the load is now moving away from it. Storage has never been the limiting factor and the inverter has never come close. The eleven-month record shows import driven by two things only load and generation address: the overnight floor, and charging days that consume twice what the array produces. October added a third, a broad rise in ordinary-day load. Optimization lies in the overnight floor first, charge timing second, and added capacity third if roof area appears.
+The system is well-sized for the household's base load. Storage has never been the limiting factor and the inverter has never come close. Across the measured year, import has come from two sources that only lower load or added generation address: the overnight floor, and charging days that consume about twice what the array produces. October's load surge receded in November. The order of work is unchanged: the overnight floor first, then holding charging in the midday window, then added capacity if roof area appears.
 
 ## Battery Health
 
-- Nominal capacity: 14.3 kWh, estimated usable: ~14.1 kWh (99% of nominal, from 286 qualifying days)
-- Daily equivalent full cycles: ~0.57 (~207 per year); ~197 cycles used to date
+- Nominal capacity: 14.3 kWh, estimated usable: ~14.1 kWh (99% of nominal, from 311 qualifying days)
+- Daily equivalent full cycles: ~0.57 (~207 per year); ~213 cycles used to date
 - Estimated cycle life remaining: ~28 years at current usage (based on a 6,000-cycle LFP rating)
+- No battery flags in November; six low-efficiency days in 364 (2026-03-17, 2026-05-17, 2026-08-01, 2026-09-15, 2026-09-23, 2026-10-18), all low-throughput days where a partial cycle makes the daily ratio unreliable
 
 Raw monthly round-trip efficiency is distorted whenever a month starts and ends at very different states of charge, because energy charged in one month is discharged in the next. Adjusting for that carry-over using the ~14.1 kWh usable estimate:
 
@@ -194,59 +204,61 @@ Raw monthly round-trip efficiency is distorted whenever a month starts and ends 
 | Jul 2026 | 91.9% | 11% → 92% | +11.4 kWh | 95.8% |
 | Aug 2026 | 105.8% | 91% → 24% | −9.4 kWh | 99.2% |
 | Sep 2026 | 96.7% | 16% → 12% | −0.6 kWh | 96.5% |
-| **Oct 2026** | **98.9%** | **12% → 21%** | **+1.3 kWh** | **99.6%** |
+| Oct 2026 | 98.9% | 12% → 21% | +1.3 kWh | 99.6% |
+| **Nov 2026** | **96.5%** | **21% → 24%** | **+0.4 kWh** | **96.7%** |
 
-October started at the SOC floor and ended ~9 points higher, so ~1.3 kWh of its charge was still in the battery at month end. Across eleven months the adjusted range is 95.3%–99.6% with no downward trend — healthy for LFP, which is typically rated 92–95%.
+Across twelve months the adjusted range is 95.3%–99.6% with no downward trend — healthy for LFP, which is typically rated 92–95%.
+
+The discharge floor has moved with the settings rather than with battery wear. The daily minimum SOC sat at ~20% from February to May, at ~10–11% from June to 2026-10-15, and at 20–22% on every day since 2026-10-16. The higher floor holds ~1.4 kWh more in reserve. With the array's output fully used, it changes where the battery cycles, not how much energy it shifts.
 
 ## Month-over-Month Trends
 
-| Metric | Sep 2026 | Oct 2026 | Change |
+| Metric | Oct 2026 | Nov 2026 | Change |
 |---|---|---|---|
-| Avg daily PV | ~21.7 kWh | ~22.0 kWh | +1% |
-| Avg daily load | ~36.8 kWh | ~41.1 kWh | +12% |
-| Self-sufficiency | 58.4% | 53.2% | −5pp |
-| Grid dependence | 42% | 47% | +5pp |
-| Battery efficiency (adjusted) | 96.5% | 99.6% | +3.1pp |
+| Avg daily PV | ~22.0 kWh | ~20.7 kWh | −6% |
+| Avg daily load | ~41.1 kWh | ~32.7 kWh | −20% |
+| Self-sufficiency | 53.2% | 62.4% | +9pp |
+| Grid dependence | 47% | 38% | −9pp |
+| Battery efficiency (adjusted) | 99.6% | 96.7% | −2.9pp |
 
-Generation held steady; the change is all load. Ordinary days rose from ~32.2 to ~36.1 kWh, of which the overnight floor accounts for ~0.8 kWh, and the rest is spread across the day. Charging days rose from seven to nine and each drew more, ~53.4 kWh against ~51.9 kWh. Together they added ~172 kWh of load against ~29 kWh of extra generation, so almost all of the increase came from the grid.
+The change is again almost all load. Total load fell ~295 kWh (1,276 to 980 kWh) while generation fell ~59 kWh, so import dropped ~229 kWh. Detected charging days fell from ten to four. Ordinary days fell from ~35.8 to ~30.3 kWh, even with two sub-threshold charging sessions counted among them. On ordinary days the 01:00–05:00 floor accounts for ~0.75 kWh/day of that drop and the 16:00–20:00 evening for ~2.4 kWh/day, with the rest spread across the day. The all-days floor fell further, from ~1,057 W to ~800 W, because October also had overnight charging sessions.
 
-Across eleven months, self-sufficiency has run from a December floor of 54.3% to a March peak of 76.5%, declined through the wet season to 59.9% (June), recovered to 66.5% (July), fell to the dataset low of 51.8% (August), recovered to 58.4% (September), and is now at 53.2%. October is the first month in which the decline came from load rather than weather.
+Across the measured year, self-sufficiency ran from a December floor of 54.3% to a March peak of 76.5%. It declined through the wet season to 59.9% (June), recovered to 66.5% (July), and fell to the dataset low of 51.8% (August). It then recovered to 58.4% (September), fell to 53.2% (October) on load, and is now at 62.4%.
 
 ## Annual Projection
 
-- Data coverage: 11 months (high confidence)
-- Seasonal context: tropical profile, dry months ×1.07, wet (June–October) ×0.93, transitional ×1.0
-- De-seasonalized baseline: ~22.5 kWh/day
-- Projected annual generation: ~8,230 kWh (year 1), ~7,827 kWh (year 10), ~7,260 kWh (year 25)
-- Projected annual self-consumed: ~7,794 kWh
-- Projected annual grid export: ~435 kWh
-- Environmental impact: ~5.3 tonnes CO₂ avoided annually (at 0.68 kg CO₂/kWh), equivalent to ~241 trees planted or ~25,200 km not driven
+- Data coverage: 12 months, 364 days (high confidence); the annual figures below are measured, not projected
+- Measured year (Dec 2025 – Nov 2026): ~8,131 kWh generated, ~7,723 kWh self-consumed, ~313 kWh exported, ~12,335 kWh consumed, ~4,612 kWh imported
+- `analyze.py`'s de-seasonalized projection gives ~8,175 kWh/year (baseline ~22.4 kWh/day), within 0.5% of the measured year
+- Projected annual generation: ~8,131 kWh (year 1), ~7,773 kWh (year 10), ~7,210 kWh (year 25), degrading the measured year at 0.5%/year
+- Environmental impact: ~5.3 tonnes CO₂ avoided over the measured year (~7,723 kWh self-consumed at 0.68 kg CO₂/kWh), equivalent to ~239 trees planted or ~25,000 km not driven
 
 ### August is an outlier, not a season
 
 August was an exceptional weather event — the monsoon produced widespread flooding across Luzon, with waters still not subsided in parts of the island into early September. It should not be treated as a normal August or folded into a revised wet-season factor.
 
-Excluding it raises the de-seasonalized baseline from ~22.5 to ~23.1 kWh/day, lifting projected annual generation from ~8,230 to ~8,440 kWh, **~3%**. August does not dominate the average because December and January are independently weak.
+Excluding it raises the de-seasonalized baseline from ~22.4 to ~22.9 kWh/day, lifting projected annual generation from ~8,175 to ~8,350 kWh, **~2%**. August does not dominate the average because December and January are independently weak.
 
-The assumed tropical seasonal factors do not match this site. Comparing each month's observed output against the eleven-month mean:
+### The site's measured seasonal profile
+
+With a full year, each month's output against the twelve-month mean (~22.4 kWh/day) gives this site's own seasonal profile, in place of the generic tropical factors the model assumes:
 
 | Month | Observed factor | Assumed factor |
 |---|---|---|
-| Dec 2025 | 0.73 | 1.00 |
-| Jan 2026 | 0.74 | 1.07 |
-| Feb 2026 | 1.05 | 1.07 |
-| Mar 2026 | 1.21 | 1.07 |
+| Dec 2025 | 0.74 | 1.00 |
+| Jan 2026 | 0.75 | 1.07 |
+| Feb 2026 | 1.06 | 1.07 |
+| Mar 2026 | 1.22 | 1.07 |
 | Apr 2026 | 1.23 | 1.07 |
 | May 2026 | 1.24 | 1.07 |
-| Jun 2026 | 1.04 | 0.93 |
-| Jul 2026 | 1.13 | 0.93 |
-| Aug 2026 | 0.70 | 0.93 |
-| Sep 2026 | 0.96 | 0.93 |
-| Oct 2026 | 0.97 | 0.93 |
+| Jun 2026 | 1.05 | 0.93 |
+| Jul 2026 | 1.14 | 0.93 |
+| Aug 2026 | 0.71 | 0.93 |
+| Sep 2026 | 0.97 | 0.93 |
+| Oct 2026 | 0.98 | 0.93 |
+| Nov 2026 | 0.93 | 1.00 |
 
-September and October both land close to their assumed factor. The real shape is a strong March–May peak (~1.21–1.24 against an assumed 1.07) and a weak December–January trough (~0.73–0.74 against an assumed 1.00–1.07). The model has the amihan months roughly 35% too high. July (1.13) remains one of the stronger months, so a blanket July–October downgrade would be wrong.
-
-Correcting this needs a second year of data, since each factor is currently a single observation. November and December will show whether the trough starts as early this year. Until then the projection stands as computed, with the caveat that its month-to-month distribution is less reliable than its annual total.
+The site peaks March–May (~1.22–1.24) and troughs December–January (~0.74–0.75); the assumed factors overstate the amihan months by roughly a third. November came in at 0.93, closer to September and October than to December's 0.74, so the measured year does not show the trough beginning in November. Each factor is still one observation, and August's is a flood month. December 2026 is the first month that can be compared against itself.
 
 ## Methodology Notes
 
@@ -255,29 +267,31 @@ Correcting this needs a second year of data, since each factor is currently a si
 - Self-consumed energy is calculated as `total_load - grid_import`, which measures actual solar offset and avoids inflating by battery round-trip losses.
 
 ### EV Detection
-- Charging days are detected using a threshold of 10.2 kWh above the 34.0 kWh daily average (formula: `max(8, avg_daily_load × 0.3)`). The threshold rose from 10.0 kWh as October's load lifted the average, which moved one September day back to ordinary (seven charging days rather than eight).
-- Days near the threshold may be misclassified. The heuristic cannot distinguish charging from other high-load events such as guests or unusual appliance use, which matters more now that ordinary-day load is rising.
+- Charging days are detected using a threshold of 10.2 kWh above the 33.9 kWh daily average (formula: `max(8, avg_daily_load × 0.3)`). November's lower load nudged the cut-off down to ~44.1 kWh, which reclassified one September and one October day as charging days: September now has eight and October ten, against seven and nine in the October report.
+- Two November sessions fall below the cut-off: Nov 10 (43.3 kWh, ~19 kWh drawn 06:00–08:00) and Nov 12 (43.8 kWh, 13:00–15:00). They count as ordinary days in the statistics and as charging sessions in Recommendation 2.
+- Days near the threshold may be misclassified. The heuristic cannot distinguish charging from other high-load events such as guests or unusual appliance use.
 
 ### Battery Analysis
-- **Usable capacity** is estimated from the deepest monotonic SOC decline per day, using only days with >30% SOC swing (286 qualifying days). BMS-reported SOC may not be linear at extremes.
+- **Usable capacity** is estimated from the deepest monotonic SOC decline per day, using only days with >30% SOC swing (311 qualifying days). BMS-reported SOC may not be linear at extremes.
 - **Round-trip efficiency** is computed on monthly aggregates. The adjusted column corrects for start/end SOC imbalance using the ~14.1 kWh usable estimate; that correction is itself an approximation, and is most sensitive in low-throughput months.
 - **Avoidable import** is a daily upper-bound estimate that overstates savings — it ignores hourly timing mismatches between surplus generation and demand.
-- **Overnight floor** figures are the mean load across the 01:00–05:00 hours, computed outside `analyze.py`.
+- **Overnight floor** figures are the mean load across the 01:00–05:00 hours, computed outside `analyze.py`. The discharge-floor dates come from each day's minimum SOC.
 
 ### Anomaly Detection
-- **PV anomalies**: flags days generating \<60% of the rolling 14-day mean (first 3 days excluded). Cannot distinguish equipment faults from weather; a monsoon month triggers heavy false positives, as August demonstrates. October had none.
+- **PV anomalies**: flags days generating \<60% of the rolling 14-day mean (first 3 days excluded). Cannot distinguish equipment faults from weather; a monsoon month triggers heavy false positives, as August demonstrates.
 - **Load anomalies**: flags non-EV days exceeding mean + 2 standard deviations. None were found.
 - **Battery anomalies**: flags days with round-trip efficiency \<80% where start/end SOC are within 5% and charging exceeds 1 kWh.
 
 ### Financial Estimates
-- Past months are billed at the rate in effect that month; the annual projection and ROI use the current ₱16.78/₱10.14 tariff.
+- Past months are billed at the rate in effect that month. The measured-year totals at today's tariff reprice the year's load, import and export at ₱17.58/₱10.58.
+- Payback is cash-based: savings to date at the rates then in effect, with the remaining cost recovered at the measured year's value at today's tariff. `analyze.py`'s degradation-adjusted formula, which applies today's tariff from day one, gives 2.9 years (with battery) and 2.5 years (without).
 - Feed-in credit applies a flat rate regardless of period.
-- ROI uses 0.5%/year panel degradation. It does not model inverter replacement (~10–15 years), battery degradation beyond cycle count, or electricity price inflation — the last of which is material here, since the import rate has moved from ₱14.41 to ₱16.78 in eleven months.
-- The without-battery projection is computed separately from `analyze.py`, which does not model it: direct self-consumption (`min(pv, load)` in generating hours) is valued at the import rate, and export plus battery discharge at the feed-in rate.
+- ROI uses 0.5%/year panel degradation for lifetime savings. It does not model inverter replacement (~10–15 years), battery degradation beyond cycle count, or electricity price inflation — the last of which is material here, since the import rate has moved from ₱14.41 to ₱17.58 in twelve months.
+- The without-battery case is computed separately from `analyze.py`, which does not model it: direct self-consumption (`min(pv, load)` in generating hours) is valued at the import rate, and export plus battery discharge at the feed-in rate.
 - Battery cycle life uses a 6,000-cycle LFP rating. Calendar aging is not modelled.
 
 ### Projections
-- The annual projection de-seasonalizes observed data using tropical seasonal factors, then re-applies all 12 months, assuming 30.44 days/month. See the caveat above regarding the seasonal factors.
+- The annual projection de-seasonalizes observed data using tropical seasonal factors, then re-applies all 12 months, assuming 30.44 days/month. With a full year measured, it serves as a cross-check; the measured profile above replaces the assumed factors for describing this site.
 
 ### Environmental
 - Avoided CO₂ is computed as self-consumed kWh × grid factor, not gross PV × grid factor. This is conservative — exported kWh also displace fossil generation.
@@ -306,18 +320,20 @@ Correcting this needs a second year of data, since each factor is currently a si
 | Aug 2026 | 15.8 | 2.4 | 10.1% | 48% |
 | Sep 2026 | 21.7 | 3.3 | 13.9% | 42% |
 | Oct 2026 | 22.0 | 3.4 | 14.1% | 47% |
+| Nov 2026 | 20.7 | 3.2 | 13.3% | 38% |
 
 ### Next Steps
 
-- Meter the overnight load floor over one week per Recommendation 1, starting with whatever changed between August (~738 W) and October (~1,057 W)
-- Move the charging start from 06:00 to ~09:00 per Recommendation 2, avoid late-evening sessions, and compare November's charging-day import against October's ~30.6 kWh
-- Re-run this analysis after November and December; a second December–January is needed to settle the seasonal-factor question
-- Continue tracking the tariff: the export credit is now ₱10.14 (~60% of import), which lengthens the battery's incremental payback as it rises
+- Check the inverter logs for 2026-11-30 if that day was not heavily overcast
+- Meter the overnight load floor over one week per Recommendation 1, starting with air-conditioner settings and run times
+- Keep charging sessions inside 09:00–15:00 per Recommendation 2; the Nov 10 06:00 and Nov 2 16:00 sessions are the ones to move
+- Re-run this analysis after December; December 2026 is the first month with a year-ago comparison (16.5 kWh/day, 54.3% self-sufficiency)
+- Continue tracking the tariff: the import rate is now ₱17.58 and the export credit ₱10.58 (~60% of import)
 - Record notable weather or occupancy events in `data/month_notes.md` as they happen
 
 ### Disclaimer
 
-This report was generated by an AI model. While the numerical computations are performed by a deterministic script (`analyze.py`), the narrative interpretation, recommendations, and contextual inferences (seasonal factors, grid emission factors, sizing assessments) are AI-generated and may contain inaccuracies. The without-battery ROI, the SOC-adjusted battery efficiency and the overnight floor figures are computed outside that script and carry the extra assumptions noted in the methodology. Verify critical findings — especially financial estimates and equipment diagnostics — against your own records, manufacturer specifications, or a qualified solar professional before making decisions based on this report.
+This report was generated by an AI model. While the numerical computations are performed by a deterministic script (`analyze.py`), the narrative interpretation, recommendations, and contextual inferences (seasonal factors, grid emission factors, sizing assessments) are AI-generated and may contain inaccuracies. The without-battery ROI, the measured-year repricing, the SOC-adjusted battery efficiency and the overnight floor figures are computed outside that script and carry the extra assumptions noted in the methodology. Verify critical findings — especially financial estimates and equipment diagnostics — against your own records, manufacturer specifications, or a qualified solar professional before making decisions based on this report.
 
 ### Data Sources
 
@@ -332,4 +348,5 @@ This report was generated by an AI model. While the numerical computations are p
 - [`data/solar_hourly_2026-08.csv`](/solar-report/data/solar_hourly_2026-08.csv) — 31 days
 - [`data/solar_hourly_2026-09.csv`](/solar-report/data/solar_hourly_2026-09.csv) — 30 days
 - [`data/solar_hourly_2026-10.csv`](/solar-report/data/solar_hourly_2026-10.csv) — 31 days
-- `data/month_notes.md` — August monsoon and early-September context
+- [`data/solar_hourly_2026-11.csv`](/solar-report/data/solar_hourly_2026-11.csv) — 30 days
+- `data/month_notes.md` — monthly context, including the August monsoon and November's low-generation days

@@ -7,14 +7,14 @@ import { Comments, SiteShell } from "../components.tsx";
 import { PageStats, ShareLinks } from "../interactive.tsx";
 
 const title =
-  "Residential 6.5 kWp Solar Performance Summary — Cavite, Philippines (Dec 2025–Oct 2026)";
+  "Residential 6.5 kWp Solar Performance Summary — Cavite, Philippines (Dec 2025–Nov 2026)";
 const description =
-  "Summary of eleven months of real residential solar performance from a 6.5 kWp / 14.3 kWh / 8 kW system in Cavite, Philippines: bill cut, payback, self-sufficiency, and battery behavior. Links to the full report and raw markdown.";
+  "Summary of a full measured year of real residential solar performance from a 6.5 kWp / 14.3 kWh / 8 kW system in Cavite, Philippines: bill cut, payback, self-sufficiency, and battery behavior. Links to the full report and raw markdown.";
 const url = "https://blog.homestack.space/solar-report/";
 const ogImage = "https://blog.homestack.space/solar-report/og-image.png";
 const author = "Ken Marfilla";
 const datePublished = "2026-05-01";
-const dateModified = "2026-11-01";
+const dateModified = "2026-12-02";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -72,29 +72,29 @@ const systemChips = [
   "14.3 kWh battery",
   "8.0 kW AC inverter",
   "Cavite, Philippines",
-  "₱16.78/kWh flat · 60% feed-in",
+  "₱17.58/kWh flat · 60% feed-in",
 ];
 
 const headlineMetrics = [
   {
     label: "Annual bill cut",
-    value: "₱133,849",
-    note: "~64% of pre-solar bill",
+    value: "₱139,086",
+    note: "~64% · measured year at today's rate",
   },
   {
     label: "Simple payback",
     value: "~3.0 yrs",
-    note: "on ₱400k turnkey",
+    note: "on ₱400k turnkey · ~2.0 yrs left",
   },
   {
     label: "Year-1 generation",
-    value: "~8,230 kWh",
-    note: "~22.5 kWh/day baseline",
+    value: "~8,131 kWh",
+    note: "measured · ~22.3 kWh/day",
   },
   {
     label: "CO₂ avoided",
     value: "~5.3 t/yr",
-    note: "≈241 trees · 25,200 km",
+    note: "≈239 trees · 25,000 km",
   },
 ];
 
@@ -110,6 +110,7 @@ const monthlyBills = [
   { month: "Aug 2026", without: "₱15,302", net: "₱8,148" },
   { month: "Sep 2026", without: "₱18,439", net: "₱10,765" },
   { month: "Oct 2026", without: "₱21,405", net: "₱11,382" },
+  { month: "Nov 2026", without: "₱17,236", net: "₱10,780" },
 ];
 
 export function SolarReportPage(_: Handle) {
@@ -118,14 +119,14 @@ export function SolarReportPage(_: Handle) {
       <div className="container max-w-[48rem] py-12 leading-relaxed">
         <article>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Case study · 6.5 kWp · Cavite, PH · Dec 2025 – Oct 2026
+            Case study · 6.5 kWp · Cavite, PH · Dec 2025 – Nov 2026
           </p>
           <h1 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Residential solar performance — eleven months in
+            Residential solar performance — one year in
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
             Real generation, self-sufficiency, bill impact, and battery
-            behavior from a 6.5 kWp / 14.3 kWh / 8 kW system across 334 days of
+            behavior from a 6.5 kWp / 14.3 kWh / 8 kW system across 364 days of
             hourly data.
           </p>
           <p className="mt-3 font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
@@ -156,17 +157,17 @@ export function SolarReportPage(_: Handle) {
           </p>
 
           <p className="mt-8 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-muted-foreground">
-            The short version: eleven months in, the array is still tracking
-            to a ~3.0-year payback. October generation held level with
-            September at ~22.0 kWh/day, but load rose ~12% to ~41.1 kWh/day,
-            the highest month in the dataset, so grid import set a record
-            (~597 kWh), self-sufficiency fell to ~53.2%, and export was zero for
-            the second month running. There was no weather event behind it:
-            this is the first month whose decline came from load rather than
-            generation. The main finding got sharper again: the overnight base
-            load rose to ~1,057 W, the highest on record and up from ~738 W in
-            August, ~5.3 kWh bought at the full rate every night, ~₱2,750 for
-            the month. If you're sizing a system here, the variable that
+            The short version: the first full measured year is in. From
+            December 2025 to November 2026 the array generated ~8,131 kWh,
+            covered ~62.6% of the household's load, and saved ₱122,945 at the
+            rates in effect each month, ~31% of the ₱400k invested. Priced at
+            today's ₱17.58/kWh, the same year is worth ~₱139,086, which puts
+            total payback at ~3.0 years. November reversed October's spike:
+            load fell ~20% to ~32.7 kWh/day, the overnight base load dropped
+            from ~1,057 W to ~800 W, and self-sufficiency recovered to ~62.4%.
+            Part of October's spike was overnight charging; on ordinary days
+            the floor fell from ~949 W to ~800 W with no change in the
+            household. If you're sizing a system here, the variable that
             generalizes from this single-site data is the always-on load floor,
             not panel count. Installing it needed the subdivision
             developer's approval first:{" "}
@@ -215,30 +216,32 @@ export function SolarReportPage(_: Handle) {
             Self-sufficiency climbed from 54.3% in December to a peak of 76.5%
             in March, eased through the wet season to 59.9% in June, recovered
             to 66.5% in July, fell to the dataset low of 51.8% in August, came
-            back to 58.4% in September, and dropped to 53.2% in October.
-            Generation barely moved (+1%), but household load rose ~12% to
-            ~41.1 kWh/day: ordinary days used ~3.9 kWh more, spread across most
-            hours, and there were nine charging days. The extra ~172 kWh of
-            load against ~29 kWh of extra generation came almost entirely from
-            the grid, and the grid bill reached ₱10,023, the highest in the
-            dataset.
+            back to 58.4% in September, dropped to 53.2% in October on load,
+            and recovered to 62.4% in November. November generation eased ~6%
+            to ~20.7 kWh/day, but load fell ~20% to ~32.7 kWh/day: four
+            detected charging days against ten in October, and ordinary days
+            down ~5.5 kWh, most of it in the overnight floor and the
+            16:00–20:00 evening. Import fell ~229 kWh to ~369 kWh, and the grid
+            bill fell to ₱6,481 from ₱10,023.
           </p>
           <p className="mt-3">
             No equipment fault is visible. Peak PV reached 5.44 kW (68% of
-            inverter capacity), with zero clipping in 334 days, and October had
-            no low-generation days. The single battery flag (Oct 18) was a
-            shallow partial cycle. Round-trip efficiency read 98.9% raw and
-            ~99.6% adjusted for month-boundary carry-over; across eleven months
-            the adjusted range is 95.3%–99.6% with no downward trend.
+            inverter capacity), with zero clipping in 364 days. Nov 30 made
+            only 3.8 kWh, but its output stayed low across the whole day with
+            no cut-off, the shape of heavy overcast. The battery had no flags
+            in November; adjusted round-trip efficiency was ~96.7%, and across
+            twelve months it ranges 95.3%–99.6% with no downward trend. Since
+            October 16 the battery has held a ~20% discharge floor, up from
+            ~10%.
           </p>
           <p className="mt-3">
-            The highest-impact lever is unchanged and grew for a second month:
-            the overnight floor rose to ~1,057 W in October, from ~893 W in
-            September, and the battery reached its floor on 14 nights. Every
-            100 W trimmed off it is worth ~₱14,700 a year at ₱16.78/kWh. The
-            second is charge timing: sessions still start at 06:00, before the
-            array produces anything, and some now run overnight; moving the
-            start to ~09:00 puts them against peak generation.{" "}
+            The highest-impact lever is still the overnight floor: ~800 W in
+            November, against ~660–740 W from December to March. Every 100 W
+            trimmed off it is worth ~₱15,400 a year at ₱17.58/kWh. Charging
+            has already moved to midday, with four of six November sessions
+            running 11:00–15:00. With export near zero for most of the year,
+            timing matters mainly in February and March, when the array
+            exported ~214 kWh.{" "}
             <a
               href="/solar-report/full-report#recommendations"
               className="underline underline-offset-4 hover:text-primary"
@@ -274,13 +277,13 @@ export function SolarReportPage(_: Handle) {
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
             Net savings peaked in May at ₱13,162, fell to ₱8,148 in the
-            August monsoon, and recovered to ₱10,765 in September and ₱11,382
-            in October. October's saving rose only because the solar offset a
-            larger load; its grid bill was the highest in the dataset
-            (₱10,023), and nothing was exported. Each month is billed at the
-            rate that applied then (rates moved from ₱14.41 in December to
-            ₱16.78 in October); the ~₱134k annual figure is projected at
-            today's rate.
+            August monsoon, and ran ₱10,765–₱11,382 from September to
+            November, for ₱122,945 across the twelve months. November's
+            ₱10,780 was ~₱600 below October's because the solar offset a
+            smaller load, and its grid bill (₱6,481) was the lowest since July.
+            Each month is billed at the rate that applied then (rates moved
+            from ₱14.41 in December to ₱17.58 in November); the ~₱139k annual
+            figure is the measured year repriced at today's rate.
           </p>
           <p className="mt-6 text-sm">
             <a
