@@ -32,6 +32,7 @@ The system avoided ~5.3 tonnes of CO₂ over the measured year.
 - **Tariff**: Flat — ₱17.58/kWh import (current, effective November 2026); past months billed at their then-current rate (see monthly table)
 - **Feed-in tariff**: ₱10.58/kWh export credit (~60% of import rate)
 - **Location**: Cavite, Philippines — tropical, ~14.4°N
+- **Array layout**: 10 modules in landscape, six on the west roof and four on the east roof, between masonry parapets; parapet shading costs ~10% of annual output (see System Size Assessment)
 
 ## Alerts
 
@@ -161,6 +162,19 @@ Weekday and weekend consumption are similar (~30.7 vs ~31.4 kWh/day, 66% vs 68% 
 
 The roof has no space for more panels, so no expansion is modelled.
 
+### Roof constraint: parapet shading (~10% of output, ~₱15,000/year)
+
+The array sits between masonry parapets whose tops stand above the lower module edges. The six west-roof modules fill a ~2.35 m channel between the party-wall parapet and the middle parapet. At 2.38 m long in landscape they do not lie flat in it and sit tilted ~10° east, with their east edge low beside the middle parapet. The four east-roof modules run along the other side of the middle parapet.
+
+- Annual loss: ~885 kWh, ~10% of what the array would generate unshaded, worth ~₱15,000/year at ₱17.58/kWh and ~₱13,500 at the measured year's rates. The range is ~800–1,050 kWh (₱13,000–18,000) depending on the share of the year's energy that arrives as direct sun (50–65%); shading does not reduce output on overcast days
+- The west string carries most of it: ~25% of clear-day output, ~755 kWh/year. The east string loses ~6–7% of clear-day output, ~130 kWh/year
+- Timing: the middle parapet shades the west modules' east edges in the morning, and on clear dry-season days 07:00–10:00 output runs ~15–20% below a clear-sky curve scaled to noon. After 14:00 it shades the east modules and the party-wall parapet shades the west modules' west edges. Noon is close to unshaded: the best hour reached 5.44 kW, 84% of nameplate
+- The shadows cover ~2% of the module area. The rest of the loss is electrical: a shadow strip across the short edge of a landscape half-cut module limits that whole half of the module, and in a series string the weakest module limits the others
+- Without the shading, the measured ~1,251 kWh/kWp would be ~1,375–1,410 kWh/kWp
+- Mounts tall enough to clear the parapets, or rails on the parapets, would remove most of the loss but leave an open gap under the modules that typhoon winds can lift, so the shading is treated as a fixed site constraint alongside roof space
+
+Method: a ray trace of the townhouse's 3D model (roof and parapet geometry, modules as laid) for the 15th of each month at 15-minute steps, with a cell-level model of each module's three bypass diodes and of the two strings, using a clear-sky irradiance curve. Its hourly shape matches the measured clear-day profile within a few points from 11:00 onward; the measured morning dip runs about an hour earlier than the trace places it.
+
 ### PV Array (6.5 kWp): correctly sized for base load, short in the wet season and on charging days
 
 - Peak output reached 5,436 W (84% of nameplate, 68% of inverter capacity)
@@ -180,7 +194,7 @@ The roof has no space for more panels, so no expansion is modelled.
 
 ### Verdict
 
-The system is well-sized for the household's base load. Storage has never been the limiting factor and the inverter has never come close. Across the measured year, import has come from two sources that only lower load or added generation address: the overnight floor, and charging days that consume about twice what the array produces. October's load surge receded in November. With no roof space for more panels, the work is on the load side: the overnight floor first, then holding charging in the midday window.
+The system is well-sized for the household's base load. Storage has never been the limiting factor and the inverter has never come close. Across the measured year, import has come from two sources that only lower load or added generation address: the overnight floor, and charging days that consume about twice what the array produces. October's load surge receded in November. With no roof space for more panels and parapets that cost ~10% of output, the work is on the load side: the overnight floor first, then holding charging in the midday window.
 
 ## Battery Health
 

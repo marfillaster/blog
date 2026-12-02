@@ -232,7 +232,12 @@ export function SolarReportPage(_: Handle) {
             in November; adjusted round-trip efficiency was ~96.7%, and across
             twelve months it ranges 95.3%–99.6% with no downward trend. Since
             October 16 the battery has held a ~20% discharge floor, up from
-            ~10%.
+            ~10%. The roof is the array's handicap: besides having no space
+            for more panels, its masonry parapets shade the module edges in
+            the morning and after 14:00, costing ~10% of annual output, ~₱15,000
+            a year at today's rate. Mounts tall enough to clear them would
+            expose the array to typhoon uplift, so the shading stays a fixed
+            site constraint.
           </p>
           <p className="mt-3">
             The highest-impact lever is still the overnight floor: ~800 W in
