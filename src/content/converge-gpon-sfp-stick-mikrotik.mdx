@@ -6,7 +6,7 @@ title: "Replacing a Converge ONT with a GPON SFP stick on the RB5009"
 description: >-
   Skyworth GN630V to ODI DFP-34X-2C2 in a MikroTik RB5009: the SC/APC to SC/UPC connector gotcha, VLAN 10 DHCP handoff, and the minimum stick config that worked. Standalone — not part of the series above.
 datePublished: "2026-05-17"
-dateModified: "2026-05-19"
+dateModified: "2026-12-11"
 category: "Infrastructure"
 sectionOrder: 1
 order: 10
@@ -328,6 +328,23 @@ rotation, rollups, and dashboard in a small RouterOS container instead:
 [marfillaster/gpon-telemetry](https://github.com/marfillaster/gpon-telemetry)
 (`docker.io/marfillaster/gpon-telemetry:alpine-arm64`).
 
+The stick now runs a modified firmware built with
+[marfillaster/odi-gpon-fw-mod](https://github.com/marfillaster/odi-gpon-fw-mod)
+from the stock ODI image. It serves the same optical values as read-only JSON
+on port 8080, with no web login, and replaces the stick's old Dropbear with a
+current one. gpon-telemetry reads that JSON when `GPON_JSON_URL` is set.
+
+With the stick as the ONT, nothing reports to Converge's TR-069 server, so the
+Converge app's modem temperature, signal and connected-devices tiles go blank.
+[marfillaster/odi-gpon-cwmp](https://github.com/marfillaster/odi-gpon-cwmp) is
+a RouterOS container that reports the stick's optics to the ACS over the TR-069
+VLAN, with the original ONT's identity, only while the stick holds the fibre.
+It is read-only: it refuses every change the ACS asks for. It also draws the
+GPON history graphs, so on my router it replaced the gpon-telemetry container.
+
+The GN630V the stick replaced now runs its stock firmware with SSH added:
+[Root SSH on the stock Skyworth GN630V firmware, without UART](/gn630v-stock-firmware-ssh/).
+
 ## Command Reference
 Useful stick commands:
 
@@ -344,3 +361,6 @@ cat /tmp/omcilog
 - [R1BNC post: Replacing ISP ONT with our own hardware, Converge FiberX](https://r1bnc.com/post/94/)
 - [Anime4000/RTL960x](https://github.com/Anime4000/RTL960x)
 - [RTL960x DFP-34X-2C2 firmware README](https://github.com/rajkosto/RTL960x/blob/main/Firmware/DFP-34X-2C2/README.md)
+- [marfillaster/gpon-telemetry](https://github.com/marfillaster/gpon-telemetry)
+- [marfillaster/odi-gpon-fw-mod](https://github.com/marfillaster/odi-gpon-fw-mod)
+- [marfillaster/odi-gpon-cwmp](https://github.com/marfillaster/odi-gpon-cwmp)

@@ -1,0 +1,249 @@
+---
+feed: true
+href: "/gn630v-stock-firmware-ssh/"
+eyebrow: "Build log · 2026-12"
+title: "Root SSH on the stock Skyworth GN630V firmware, without UART"
+description: >-
+  Adding a LAN-only Dropbear to the stock firmware of Converge's Skyworth GN630V: built from the unit's own stock bank, installed from the stock web UI, and booted on trial so a reboot returns to stock. Builds on idiazraz's AlphaWRT. Standalone — not part of the series above.
+datePublished: "2026-12-11"
+dateModified: "2026-12-11"
+category: "Infrastructure"
+sectionOrder: 1
+order: 11
+hero:
+  eyebrow: "Build log · Skyworth GN630V · stock firmware"
+  description: >-
+    The stock GN630V firmware has no shell. This adds key-only SSH on the LAN and leaves fibre registration, TR-069, Wi-Fi and the web UI stock, installed and reverted from the stock web UI.
+seo:
+  dependencies: "Skyworth GN630V (AX3000, board 5800-2ATEN22), stock firmware 7.3.267.700_v013 / V1.0.0.1, AlphaWRT 0.5.1, Dropbear, Zig, squashfs-tools"
+series: false
+---
+
+## Overview
+The Skyworth GN630V that Converge installs runs a firmware with no shell:
+no SSH server, and its build flags keep telnet off. After
+[moving my fiber to a GPON SFP stick](/converge-gpon-sfp-stick-mikrotik/),
+the GN630V stayed on the bench as the fallback ONT, and I wanted a root
+shell on it without giving up the stock firmware the ISP expects.
+
+[marfillaster/gn630v-stock-mod](https://github.com/marfillaster/gn630v-stock-mod)
+adds a Dropbear SSH server to the stock firmware and leaves the rest alone:
+fibre registration (OMCI), TR-069, Wi-Fi, the web UI, and the firmware version
+the OLT sees are the stock ones.
+
+```ascii
+stock firmware --(web UI upload, once)--> AlphaWRT bootstrap
+                                              |  build.sh reads the stock bank over SSH
+                                              v
+                      modded stock image: stock + Dropbear + boot-bank tool
+                                              |  web UI upload, from stock
+                                              v
+                      trial boot --(gn630v-bootbank keep)--> kept
+```
+
+Every step goes through the stock web UI or SSH. No serial console is needed
+unless the modded image fails to boot at all.
+
+This builds on [idiazraz](https://github.com/idiazraz)'s
+[AlphaWRT](https://github.com/idiazraz/gn630v-alphawrt), an OpenWrt port for
+the GN630V. AlphaWRT's documentation of the bank image format, how U-Boot
+picks and boots a bank, and what the stock web UI checks on upload is what
+made this possible, and the AlphaWRT release image is the one-time bootstrap
+that reads the stock firmware. If you want an open firmware on the GN630V
+instead of the stock one, use AlphaWRT itself: I ran it on this unit and it
+registered on Converge's fibre.
+
+## Disclaimer
+This documents work on my own unit. The ONT may be your ISP's property, and
+its support will not know what to do with modified firmware. Flashing firmware
+can leave a device unbootable, and recovering from the one failure mode below
+needs a serial console.
+
+You are responsible for your own hardware, service and account standing. This
+was tested on one unit on one Converge line. Keep the stock image the build
+saves, so you can always put stock back.
+
+## Tested Hardware
+| Component | Tested item |
+| --- | --- |
+| ONT | Skyworth GN630V, white, AX3000, board `5800-2ATEN22` (EcoNet/Airoha EN7523) |
+| Stock firmware | `7.3.267.700_v013`, customer version `V1.0.0.1` |
+| Stock userland | 32-bit ARM, glibc, BusyBox 1.00, Linux 4.4.115 |
+| Bootstrap | AlphaWRT 0.5.1 release (`*-tclinux-factory.bin`) |
+| Build host | macOS with Apple `container`; Docker or Podman work too |
+
+## How a Bank Is Built
+The GN630V keeps two firmware banks. U-Boot boots the one named by a one-byte
+boot flag, and the stock web UI's firmware upgrade writes the *inactive* bank,
+switches the flag to it and reboots. That is why AlphaWRT, and this mod, can be
+installed from the stock web UI with the original firmware left in the other
+bank.
+
+A stock bank is a 256-byte `HDR2` header followed by a FIT (a flattened device
+tree image) holding `fdt@1`, `kernel@1` and `filesystem@1`, the squashfs root
+filesystem. The web UI checks the header magic, the length, a CRC and the
+model string. There is no signature check.
+
+Two details make a rebuilt rootfs straightforward:
+
+- `filesystem@1` is the last image in the FIT. Replacing it leaves everything
+  in front of it, including the rootfs offset, unchanged; only its sha1, the FIT
+  sizes and the header's length, rootfs length and CRC change.
+- U-Boot reads both banks' FITs at boot and passes each bank's rootfs offset
+  and length on the kernel command line (`tclinux_info=`), so a rootfs of a
+  different size needs no kernel change.
+
+The stock rootfs is squashfs with legacy LZMA (`lc=0 lp=2 pb=2`, 128 KiB
+blocks, no xattrs). Upstream `mksquashfs` has no option for those LZMA
+settings, so the build patches squashfs-tools 4.6.1 to use them. Repacking the
+stock rootfs unchanged through the pipeline reproduces the stock image byte for
+byte.
+
+## The Four Stages
+**1. Bootstrap.** The stock firmware cannot read its own flash, so AlphaWRT's
+release image, unchanged, is flashed once from the stock web UI with the fibre
+unplugged. AlphaWRT comes up at `192.168.1.1` as `root` with no password.
+
+**2. Build.** On the build host:
+
+```bash title="Build host"
+./build.sh --from-device root@192.168.1.1 \
+  --authorized-keys ~/.ssh/id_ed25519.pub
+```
+
+`build.sh` finds the bank whose header is not AlphaWRT, points the boot flag
+back at it with `alphawrt-bootbank`, so from then on any reboot boots stock,
+and reads it over SSH into `stock/`. It then adds a static 32-bit ARM Dropbear
+(built with Zig against musl) and two scripts to the rootfs, repacks it, and
+checks the result the way the web UI and U-Boot do. The repository contains no
+vendor firmware: every user builds from their own unit.
+
+**3. Trial install.** Reboot to stock, upload the built
+`gn630v-…-ssh-tclinux.bin` from the stock web UI, and log in:
+
+```bash title="Build host"
+ssh admin@<ONT LAN address> gn630v-bootbank
+# running:   bank B (HDR2 7.3.267.700_v013)
+# next boot: bank A
+# other:     bank A (HDR2 7.3.267.700_v013)
+# mode:      trial (a reboot returns to bank A; keep it with: gn630v-bootbank keep)
+```
+
+**4. Keep.** Once SSH works:
+
+```bash title="GN630V"
+gn630v-bootbank keep
+```
+
+## Trial Boot
+Early in boot, right after the stock startup script mounts the persistent
+`/usr/ubifs` partition, `gn630v-bootbank boot` points the boot flag back at
+the other bank. The modded image runs, but a reboot or power loss returns to
+the original stock firmware, until `keep` records the build in `/usr/ubifs`.
+A newly installed build starts on trial again.
+
+The boot flag is one ASCII byte at offset `0x200000` of the `reservearea`
+partition. I took the offset and the method from the stock firmware itself:
+its own boot-flag functions in `libxpon.so.1` run the vendor flash tool, and
+the mod runs the same commands.
+
+```bash title="What stock does to switch banks"
+echo 1 > /tmp/image_boot_flag
+/userfs/bin/mtd writeflash /tmp/image_boot_flag 1 2097152 reservearea
+```
+
+Before writing, `gn630v-bootbank` checks that the flag it reads matches the
+bank U-Boot booted (`bootflag=` on the kernel command line) and that the other
+bank holds an image. `gn630v-bootbank stock` points the next boot at the
+original bank again.
+
+## What the Device Taught Me
+The first build passed every offline check and still failed on the device.
+
+**The stock shell has no arithmetic.** The GN630V runs BusyBox 1.00, built
+without `$((...))`: it is a syntax error there. Both scripts used it, so the
+first flashed build started neither Dropbear nor the trial switch, and the
+boot flag stayed on the modded bank. Uploading the saved stock image from the
+web UI put stock back. The scripts now use `expr`, the build refuses
+`$((...))` in device scripts, and before the next flash I ran both scripts
+with the stock BusyBox under `qemu-arm` to catch anything else it rejects. The same BusyBox also lacks `tr`, `tail`,
+`printf`, `xargs`, `id` and `grep -o`.
+
+**A boot log readable without SSH.** To see what happens on a device with no
+shell and no serial console, the mod links `/boaroot/html/gn630v.txt` to its
+log in `/tmp`. The stock web server serves it at `http://<ONT>/gn630v.txt`.
+On the second build it showed Dropbear's reason for refusing my key:
+
+```text title="http://<ONT>/gn630v.txt"
+/usr must be owned by user or root, and not writable by group or others
+```
+
+**Dropbear checks every directory above `authorized_keys`.** The stock rootfs
+has `/` and `/usr` owned by uid 1024, with `/usr` group-writable. The rootfs
+is read-only squashfs, so the build now makes those two directories
+`root:root` mode 755, which changes nothing that can be written at runtime.
+
+**Port 22 was reachable from the WAN side over IPv4.** The stock IPv4 `INPUT`
+policy is `ACCEPT`, and its rules for the WAN interfaces drop only its own
+service ports. Dropbear now listens on the LAN address only, and two rules at
+the top of `INPUT` accept tcp/22 from the LAN bridges and drop it from
+everything else. Both are needed: Linux accepts packets for the LAN address on
+any interface. IPv6 was already covered by the stock `INPUT_SPI` chain, which
+drops new connections that do not come from the LAN. A loop re-inserts the
+rules within 10 seconds when stock rebuilds its chains.
+
+**The web UI accounts are root accounts.** Stock writes its web accounts into
+`/etc/passwd` as system accounts, all uid 0 with `/bin/sh`. SSH takes keys
+only, so their passwords do not open it, but the serial console accepts them.
+If your unit still has default web passwords, change them in the web UI.
+
+## Optional: Block ISP-side Management
+The stock firewall accepts TR-069 connection requests (tcp 7547) from the WAN,
+and opens the web UI on 80/443 to the TR-069 management VLAN. Building with
+`--block-isp-inbound` adds rules that drop new inbound TCP and UDP 7547 on the
+WAN interfaces:
+
+```bash title="Build host"
+./build.sh --from-file stock/<stock-image>-tclinux.bin \
+  --authorized-keys ~/.ssh/id_ed25519.pub --block-isp-inbound
+```
+
+The ONT still runs TR-069 outbound: it informs the ACS every interval, and the
+ACS can read and change settings in those sessions. What stops is the ISP
+starting a session or opening the web UI on demand. The Converge app, which
+asks the ACS to refresh ONT data when it opens, then shows data from the last
+periodic inform. Forwarded traffic is not touched.
+
+## Where Stock Lives While the Mod Runs
+With the mod in bank B, the original stock firmware stays in bank A, and
+reverting only moves the boot flag. Bank A is also the inactive bank, so
+anything flashed while the mod runs lands there: a new mod build, AlphaWRT,
+or firmware the ISP pushes over OMCI would replace the original stock. Updates
+therefore go in from stock:
+
+```bash title="GN630V"
+gn630v-bootbank stock && reboot
+# then upload the new build from the stock web UI, and once it works:
+gn630v-bootbank keep
+```
+
+Keep the `stock/…-tclinux.bin` that `build.sh` saved. Uploaded from the web UI
+of whatever runs, it puts the original firmware back.
+
+## The One Case That Needs UART
+The trial switch runs from the stock startup script. If the stock kernel
+cannot boot the repacked rootfs at all, the switch never runs and the flag
+stays on the modded bank; U-Boot falls back to the other bank only when it
+cannot parse an image. That case needs the serial console (`JM01`, 115200 8N1,
+3.3 V) and the
+[AlphaWRT recovery steps](https://github.com/idiazraz/gn630v-alphawrt/blob/main/docs/RECOVERY.md).
+The mod keeps the stock kernel and device tree, only adds files to the rootfs,
+and repacks it with the stock compression settings. Anything that fails after
+the startup script begins is undone by a reboot.
+
+## References
+- [marfillaster/gn630v-stock-mod](https://github.com/marfillaster/gn630v-stock-mod)
+- [idiazraz/gn630v-alphawrt](https://github.com/idiazraz/gn630v-alphawrt) (AlphaWRT), especially `docs/HARDWARE.md` and `docs/RECOVERY.md`
+- [Dropbear SSH](https://github.com/mkj/dropbear)
+- [squashfs-tools](https://github.com/plougher/squashfs-tools)
+- [Replacing a Converge ONT with a GPON SFP stick on the RB5009](/converge-gpon-sfp-stick-mikrotik/)
