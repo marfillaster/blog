@@ -37,7 +37,7 @@ export const SCRIPT_MANIFEST: ScriptManifest = {
         "/assets/npm/%40remix-run/component/dist/style/css-mixin.js": "/assets/npm/%40remix-run/component/dist/style/css-mixin.%40Ke1Jhx.js",
         "/assets/npm/%40remix-run/component/dist/runtime/mixins/mixin.js": "/assets/npm/%40remix-run/component/dist/runtime/mixins/mixin.%40yHowVI.js",
         "/assets/npm/%40remix-run/component/dist/runtime/stream-protocol.js": "/assets/npm/%40remix-run/component/dist/runtime/stream-protocol.%40toousR.js",
-        "/assets/app/interactive.tsx": "/assets/app/interactive.%40ihDz4X.tsx",
+        "/assets/app/interactive.tsx": "/assets/app/interactive.%40jW3H3u.tsx",
         "/assets/npm/%40remix-run/component/dist/runtime/mixins/on-mixin.js": "/assets/npm/%40remix-run/component/dist/runtime/mixins/on-mixin.%40hoIg3y.js",
         "/assets/app/icons.tsx": "/assets/app/icons.%40gGJ0xU.tsx"
       }
@@ -61,7 +61,7 @@ export const SCRIPT_MANIFEST: ScriptManifest = {
       "/assets/npm/%40remix-run/component/dist/runtime/stream-protocol.%40toousR.js",
       "/assets/app/client/enhance.%4086WwJ9.ts",
       "/assets/app/client/theme-toggle.entry.%40uPF0Cj.ts",
-      "/assets/app/interactive.%40ihDz4X.tsx",
+      "/assets/app/interactive.%40jW3H3u.tsx",
       "/assets/npm/%40remix-run/component/dist/runtime/mixins/on-mixin.%40hoIg3y.js",
       "/assets/app/icons.%40gGJ0xU.tsx"
     ]

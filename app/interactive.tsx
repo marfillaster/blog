@@ -195,10 +195,10 @@ export const PageStats: EntryComponent<{ path: string; title: string }> = client
 
 // --- First-party comments ---------------------------------------------------
 
+const TURNSTILE_WIDGET = "[data-comments-fragment] .cf-turnstile";
+
 export function loadTurnstileWhenVisible() {
-  const widget = document.querySelector<HTMLElement>(
-    "[data-comments-fragment] .cf-turnstile",
-  );
+  const widget = document.querySelector<HTMLElement>(TURNSTILE_WIDGET);
   if (!widget) return;
 
   const load = () => {
@@ -227,6 +227,21 @@ export function loadTurnstileWhenVisible() {
   observer.observe(widget);
 }
 
+function watchForTurnstileWidget() {
+  const section = document.getElementById("comments");
+  if (!section) return;
+  if (section.querySelector(TURNSTILE_WIDGET)) {
+    loadTurnstileWhenVisible();
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (!section.querySelector(TURNSTILE_WIDGET)) return;
+    observer.disconnect();
+    loadTurnstileWhenVisible();
+  });
+  observer.observe(section, { childList: true, subtree: true });
+}
+
 export const CommentsThread: EntryComponent<{
   commentsPath: string;
 }> = clientEntry(
@@ -235,12 +250,15 @@ export const CommentsThread: EntryComponent<{
     if (inBrowser) {
       const frame = handle.frames.get("comments");
       if (frame) {
-        // The frame loads itself (loading="lazy" in components.tsx); its
-        // first load and later reloads both end in reloadComplete. If the
-        // fetch fails, the fallback link stays.
+        // Reloads (after posting a comment) end in reloadComplete.
         frame.addEventListener("reloadComplete", () =>
           queueMicrotask(loadTurnstileWhenVisible),
         );
+        // The first load does not: the frame is lazy (components.tsx), and
+        // the runtime only dispatches reloadComplete for reloads, not for a
+        // lazy frame's initial viewport load. So watch the section for the
+        // widget arriving instead. If the fetch fails, the fallback link stays.
+        watchForTurnstileWidget();
       }
     }
 
