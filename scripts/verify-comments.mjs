@@ -67,16 +67,16 @@ const commentsShell = await createHtmlResponse(
         href: "/assets/comments.js",
         exportName: "CommentsThread",
       }),
-      resolveFrame: (src, name) => {
-        assert.equal(name, "comments");
-        assert.equal(src, "/comments/article?fragment=1");
-        return '<p><a href="/comments/article">View or add comments</a></p>';
+      // The comments frame is lazy: the server renders its fallback and must
+      // never resolve it, or every post render would pay for a thread fetch.
+      resolveFrame: () => {
+        throw new Error("lazy comments frame resolved on the server");
       },
     },
   ),
 ).text();
 assert.match(commentsShell, /<!-- rmx:f:/);
-assert.match(commentsShell, /View or add comments/);
+assert.match(commentsShell, /<a href="\/comments\/article"[^>]*>View or add comments<\/a>/);
 assert.doesNotMatch(commentsShell, /data-first-party-comments|comment-form/);
 
 const invalidChallenge = memoryPlatform({ challenge: false });

@@ -235,12 +235,12 @@ export const CommentsThread: EntryComponent<{
     if (inBrowser) {
       const frame = handle.frames.get("comments");
       if (frame) {
+        // The frame loads itself (loading="lazy" in components.tsx); its
+        // first load and later reloads both end in reloadComplete. If the
+        // fetch fails, the fallback link stays.
         frame.addEventListener("reloadComplete", () =>
           queueMicrotask(loadTurnstileWhenVisible),
         );
-        void frame.reload().catch(() => {
-          // The server-rendered standalone link remains as the error fallback.
-        });
       }
     }
 

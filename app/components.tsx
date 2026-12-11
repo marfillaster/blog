@@ -197,9 +197,24 @@ export function Comments(
       {handle.props.firstParty && handle.props.postHref ? (
         <>
           <CommentsThread commentsPath={commentRoutePath(handle.props.postHref)} />
+          {/* Lazy: the thread loads as it nears the viewport (about one
+              screen ahead), so readers who never scroll this far cost no
+              /comments/ request. The fallback is the server-rendered state
+              and the no-JS path. */}
           <Frame
             name="comments"
             src={`${commentRoutePath(handle.props.postHref)}?fragment=1`}
+            loading="lazy"
+            fallback={
+              <p className="mt-5 text-sm text-muted-foreground">
+                <a
+                  href={commentRoutePath(handle.props.postHref)}
+                  className="underline underline-offset-4 hover:text-foreground"
+                >
+                  View or add comments
+                </a>
+              </p>
+            }
           />
         </>
       ) : (
