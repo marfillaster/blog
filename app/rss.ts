@@ -27,7 +27,7 @@ const month = [
   "Dec",
 ];
 
-function escapeXml(value: string): string {
+export function escapeXml(value: string): string {
   return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")

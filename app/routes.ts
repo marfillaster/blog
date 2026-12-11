@@ -36,6 +36,7 @@ export const routes = route({
   // Live comment routes deliberately bypass the document cache.
   comments: {
     show: get("/comments/:slug"),
+    feed: get("/comments/:slug/feed.xml"),
     create: post("/comments/:slug"),
     hide: post("/api/comments/hide"),
   },

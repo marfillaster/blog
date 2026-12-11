@@ -3,36 +3,36 @@
 // post-deploy reconcile diff all read from here.
 
 /** Digest of the shared code and styles, folded into every path digest. */
-export const BUILD_DIGEST = "a08e494d36586862";
+export const BUILD_DIGEST = "0555c94d2efe745f";
 
 /** Rendered document paths → digest of everything that page renders from. */
 export const PATH_DIGESTS: Readonly<Record<string, string>> = {
-  "/": "a92327e6d566d6ca",
-  "/bdo-to-pagibig-refinancing/": "12f522f527113594",
-  "/clearing-agent-context-without-stopping-the-project/": "31c525b29e8ee4be",
-  "/converge-gpon-sfp-stick-mikrotik/": "ca094c1a5e99cb01",
-  "/encrypted-dns-stable-resolver-mikrotik/": "6852e8fee6223213",
-  "/long-horizon-agent-harness-on-rationed-quotas/": "432dda31a084e7ac",
-  "/mikrotik-home-network/": "54b640ee3bad7876",
-  "/mikrotik-ipv6-failover-bgp-bfd/": "2a4feda53478644b",
-  "/mikrotik-ipv6-failover-bgp-bfd/chr/": "970a5bb60c261c89",
-  "/mikrotik-ipv6-failover-bgp-bfd/vyos/": "9d9ba9301728ca35",
-  "/mikrotik-per-vlan-ipv6/": "0ea537beeaa6cdc5",
-  "/mikrotik-vlan-guest-iot/": "0fbdd793ba13b2bb",
-  "/multi-homed-ipv6-cgnat-mikrotik/": "f1bf31fb3fc312fd",
-  "/net-metering-general-trias/": "e3d727e5dfae97d5",
-  "/nev-mileage/": "d9420df7cc26a3a0",
-  "/nev-mileage/full-report": "9b41e2128af49b68",
-  "/route64-ipv6-cgnat-mikrotik/": "ebc02d447ac5cf31",
-  "/rss.xml": "a92327e6d566d6ca",
-  "/sitemap.xml": "a92327e6d566d6ca",
-  "/solar-application-lancaster/": "36e7dc0f1845001f",
-  "/solar-report/": "110150932d2ae7d1",
-  "/solar-report/full-report": "fd208acfd83a4970",
-  "/unifi-controller-routeros-containers-mikrotik/": "1fb021bf2bba53c0",
-  "/vps-ipv6-cgnat-mikrotik/": "af9e3bf532b2078d",
-  "/vps-ipv6-cgnat-mikrotik/chr/": "54cab51820938a25",
-  "/vps-ipv6-cgnat-mikrotik/vyos/": "ed354aa6b578c26e",
+  "/": "eebe4c5bc0235ad8",
+  "/bdo-to-pagibig-refinancing/": "8b83fcdeaf092618",
+  "/clearing-agent-context-without-stopping-the-project/": "83676a770affa3e6",
+  "/converge-gpon-sfp-stick-mikrotik/": "483e63f94a5b6b7b",
+  "/encrypted-dns-stable-resolver-mikrotik/": "20610d5b4bcb1491",
+  "/long-horizon-agent-harness-on-rationed-quotas/": "dc7ba5086956b919",
+  "/mikrotik-home-network/": "0731b5651546cccf",
+  "/mikrotik-ipv6-failover-bgp-bfd/": "6033892c68d71531",
+  "/mikrotik-ipv6-failover-bgp-bfd/chr/": "82fa29fa29474a7e",
+  "/mikrotik-ipv6-failover-bgp-bfd/vyos/": "06ae5e9d94209a1e",
+  "/mikrotik-per-vlan-ipv6/": "9a99f2bb86d2d899",
+  "/mikrotik-vlan-guest-iot/": "b4fb39abe1d83ec9",
+  "/multi-homed-ipv6-cgnat-mikrotik/": "7800bf141000cb49",
+  "/net-metering-general-trias/": "494840ce93b9a7aa",
+  "/nev-mileage/": "ab1dd47fd1774c14",
+  "/nev-mileage/full-report": "e58b942a3d373b3a",
+  "/route64-ipv6-cgnat-mikrotik/": "77544c2e22b61397",
+  "/rss.xml": "eebe4c5bc0235ad8",
+  "/sitemap.xml": "eebe4c5bc0235ad8",
+  "/solar-application-lancaster/": "0ab2024f09fe74d3",
+  "/solar-report/": "c8c71aadea9d846f",
+  "/solar-report/full-report": "b08f1e33b9d51db8",
+  "/unifi-controller-routeros-containers-mikrotik/": "149ea7c8ef77acfd",
+  "/vps-ipv6-cgnat-mikrotik/": "e2d3706bdc5c4bea",
+  "/vps-ipv6-cgnat-mikrotik/chr/": "fbaea4d7503985d0",
+  "/vps-ipv6-cgnat-mikrotik/vyos/": "e7118f8e0914e2f6",
 };
 
 /** Non-fingerprinted public/ files → digest of their bytes. */

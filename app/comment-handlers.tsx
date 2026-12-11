@@ -5,12 +5,14 @@ import {
   MAX_COMMENT_DEPTH,
   assembleThread,
   commentDepth,
+  commentFeedPath,
   commentRoutePath,
   hashCommentIp,
   localReturnPath,
   normalizeFirstPartyComments,
   postSlugFromRouteParam,
 } from "./comments.ts";
+import { buildCommentsFeedXml } from "./comments-feed.ts";
 import { Document } from "./document.tsx";
 import {
   COMMENTS_CACHE_CONTROL,
@@ -51,11 +53,15 @@ function findPost(posts: PostMeta[], routeSlug: string): PostMeta | undefined {
   return posts.find((post) => post.href === postSlug);
 }
 
+// Index 0 is the full page, 1 the fragment, 2 the RSS feed.
 function cacheKeys(origin: string, postSlug: string): Request[] {
   const path = commentRoutePath(postSlug);
-  return [0, 1].map(
-    (fragment) => new Request(new URL(`${path}?frag=${fragment}`, origin)),
-  );
+  return [
+    ...[0, 1].map(
+      (fragment) => new Request(new URL(`${path}?frag=${fragment}`, origin)),
+    ),
+    new Request(new URL(commentFeedPath(postSlug), origin)),
+  ];
 }
 
 async function fragmentBody(response: Response): Promise<string> {
@@ -154,7 +160,7 @@ export async function handleCommentsGet(
     ? renderNode(<CommentsFragment {...props} />)
     : renderNode(
         <Document
-          descriptors={commentsDescriptors(post.title)}
+          descriptors={commentsDescriptors(post.title, post.href)}
           scripts={platform.scripts.document}
         >
           <CommentsPage
@@ -170,6 +176,37 @@ export async function handleCommentsGet(
   response.headers.set("Cache-Control", COMMENTS_CACHE_CONTROL);
 
   if (cache && !replyId && !threadId) {
+    platform.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return response;
+}
+
+export async function handleCommentsFeed(
+  request: Request,
+  routeSlug: string,
+  posts: PostMeta[],
+  platform: Platform,
+): Promise<Response> {
+  if (!platform.comments.enabled) return noStore(404, "Comments are not enabled.");
+
+  const post = findPost(posts, routeSlug);
+  if (!post) return noStore(404, "Article not found.");
+
+  const cache = platform.httpCache;
+  const cacheKey = cacheKeys(new URL(request.url).origin, post.href)[2];
+  if (cache) {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+
+  const rows = await platform.comments.listThread(post.href);
+  const response = new Response(buildCommentsFeedXml(post, rows), {
+    headers: {
+      "Content-Type": "application/rss+xml; charset=utf-8",
+      "Cache-Control": COMMENTS_CACHE_CONTROL,
+    },
+  });
+  if (cache) {
     platform.waitUntil(cache.put(cacheKey, response.clone()));
   }
   return response;
@@ -222,7 +259,7 @@ export async function handleCommentsPost(
     );
     const rendered = renderNode(
       <Document
-          descriptors={commentsDescriptors(post.title)}
+          descriptors={commentsDescriptors(post.title, post.href)}
           scripts={platform.scripts.document}
         >
         <CommentsPage

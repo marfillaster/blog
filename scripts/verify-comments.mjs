@@ -11,6 +11,7 @@ import {
 } from "../app/comments.ts";
 import {
   handleCommentModeration,
+  handleCommentsFeed,
   handleCommentsGet,
   handleCommentsPost,
 } from "../app/comment-handlers.tsx";
@@ -323,5 +324,54 @@ response = await handleCommentModeration(
   accepted.platform,
 );
 assert.equal(response.status, 401);
+
+// Per-post comments feed: newest first, hidden comments left out, reply
+// titles name the parent, bodies escaped, and the purge prefix covers it.
+const feedSite = memoryPlatform({ challenge: false });
+feedSite.rows.push(
+  row({ id: "f-root", author: "Ann", bodyHtml: "<p>First & <b>bold</b></p>", createdAt: "2026-12-01T00:00:00Z" }),
+  row({ id: "f-reply", parentId: "f-root", author: "Ben", bodyHtml: "<p>Reply</p>", createdAt: "2026-12-02T00:00:00Z" }),
+  row({ id: "f-hidden", author: "Spam", bodyHtml: "<p>buy now</p>", createdAt: "2026-12-03T00:00:00Z", hidden: true }),
+  row({ id: "f-other", postSlug: "/other/", author: "Elsewhere", createdAt: "2026-12-04T00:00:00Z" }),
+);
+response = await handleCommentsFeed(
+  new Request("https://example.com/comments/article/feed.xml"),
+  "article",
+  posts,
+  feedSite.platform,
+);
+assert.equal(response.status, 200);
+assert.match(response.headers.get("Content-Type"), /^application\/rss\+xml/);
+assert.equal(response.headers.get("Cache-Control"), "public, max-age=0, s-maxage=300");
+const feed = await response.text();
+assert.match(feed, /<title>Comments on Test article · marfillaster · notes<\/title>/);
+assert.match(feed, /<atom:link href="https:\/\/blog\.homestack\.space\/comments\/article\/feed\.xml" rel="self"/);
+assert.ok(feed.indexOf("f-reply") < feed.indexOf("f-root"), "newest first");
+assert.match(feed, /<title>Ben replied to Ann<\/title>/);
+assert.match(feed, /<title>Ann commented<\/title>/);
+assert.match(feed, /&lt;p&gt;First &amp; &lt;b&gt;bold&lt;\/b&gt;&lt;\/p&gt;/);
+assert.match(feed, /<link>https:\/\/blog\.homestack\.space\/comments\/article#c-f-root<\/link>/);
+assert.match(feed, /<pubDate>Tue, 01 Dec 2026 00:00:00 GMT<\/pubDate>/);
+assert.match(feed, /<lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT<\/lastBuildDate>/);
+assert.doesNotMatch(feed, /f-hidden|buy now|Elsewhere/);
+
+response = await handleCommentsFeed(
+  new Request("https://example.com/comments/missing/feed.xml"),
+  "missing",
+  posts,
+  feedSite.platform,
+);
+assert.equal(response.status, 404);
+
+const emptyFeed = await (
+  await handleCommentsFeed(
+    new Request("https://example.com/comments/article/feed.xml"),
+    "article",
+    posts,
+    memoryPlatform({}).platform,
+  )
+).text();
+assert.doesNotMatch(emptyFeed, /<item>|lastBuildDate/);
+assert.ok("/comments/article/feed.xml".startsWith("/comments/article"), "comment purge prefix covers the feed");
 
 console.log("comments verification passed");

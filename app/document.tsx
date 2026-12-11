@@ -57,6 +57,10 @@ function HeadDescriptors(handle: Handle<{ descriptors: MetaDescriptor[] }>) {
   return () => (
     <>
       {handle.props.descriptors.map((d) => {
+        // Links first: a link descriptor can carry a `title` attribute too.
+        if ("tagName" in d) {
+          return <link rel={d.rel} href={d.href} type={d.type} title={d.title} />;
+        }
         if ("title" in d) {
           return <title>{d.title}</title>;
         }
@@ -67,9 +71,6 @@ function HeadDescriptors(handle: Handle<{ descriptors: MetaDescriptor[] }>) {
               innerHTML={unsafeHTML(JSON.stringify(d["script:ld+json"]))}
             />
           );
-        }
-        if ("tagName" in d) {
-          return <link rel={d.rel} href={d.href} />;
         }
         if ("name" in d) {
           return <meta name={d.name} content={d.content} />;

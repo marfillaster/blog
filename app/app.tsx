@@ -31,6 +31,8 @@ import {
 import { SiteShell } from "./components.tsx";
 import { postMetaDescriptors } from "./site.ts";
 import { buildRssXml } from "./rss.ts";
+import { commentFeedPath } from "./comments.ts";
+import type { PostMeta } from "../src/lib/post-meta.mjs";
 import { buildSitemapXml } from "./sitemap.ts";
 import { createClientEntryResolver } from "./client-entries.ts";
 import { createGaClient, handlePageviews, handleResync } from "./analytics.ts";
@@ -39,6 +41,7 @@ import { httpCaching } from "./http-caching.ts";
 import { headRequests } from "./head-requests.ts";
 import {
   handleCommentModeration,
+  handleCommentsFeed,
   handleCommentsGet,
   handleCommentsPost,
 } from "./comment-handlers.tsx";
@@ -210,7 +213,9 @@ export function createApp(platform: Platform) {
         }
         const html = data.postHtml(post);
         return page(
-          postMetaDescriptors(post),
+          platform.comments.enabled
+            ? [...postMetaDescriptors(post), commentFeedDescriptor(post)]
+            : postMetaDescriptors(post),
           <PostPage
             post={post}
             html={html}
@@ -240,6 +245,8 @@ export function createApp(platform: Platform) {
           platform,
           renderNode,
         ),
+      feed: ({ request, params }) =>
+        handleCommentsFeed(request, params.slug, data.routablePosts, platform),
       create: ({ request, params }) =>
         handleCommentsPost(
           request,
@@ -277,6 +284,16 @@ export function createApp(platform: Platform) {
   });
 
   return router;
+}
+
+function commentFeedDescriptor(post: PostMeta): MetaDescriptor {
+  return {
+    tagName: "link",
+    rel: "alternate",
+    type: "application/rss+xml",
+    title: `Comments on ${post.title}`,
+    href: commentFeedPath(post.href),
+  };
 }
 
 const notFoundDescriptors: MetaDescriptor[] = [

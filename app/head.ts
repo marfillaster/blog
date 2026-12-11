@@ -8,12 +8,12 @@ export type MetaDescriptor =
   | { title: string }
   | { name: string; content: string }
   | { property: string; content: string }
-  | { tagName: "link"; rel: string; href: string }
+  | { tagName: "link"; rel: string; href: string; type?: string; title?: string }
   | { "script:ld+json": object };
 
 export function descriptorTitle(descriptors: MetaDescriptor[]): string | undefined {
   for (const d of descriptors) {
-    if ("title" in d) {
+    if ("title" in d && !("tagName" in d)) {
       return d.title;
     }
   }

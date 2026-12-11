@@ -62,6 +62,10 @@ export function commentRoutePath(postSlug: string): string {
   return `/comments/${encodeURIComponent(routeSlug)}`;
 }
 
+export function commentFeedPath(postSlug: string): string {
+  return `${commentRoutePath(postSlug)}/feed.xml`;
+}
+
 export function postSlugFromRouteParam(routeSlug: string): string {
   return `/${routeSlug.replace(/^\/+|\/+$/g, "")}/`;
 }

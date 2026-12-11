@@ -3,6 +3,7 @@ import type { Handle } from "remix/component";
 import type { MetaDescriptor } from "../head.ts";
 import {
   MAX_COMMENT_DEPTH,
+  commentFeedPath,
   commentRoutePath,
   type ThreadComment,
 } from "../comments.ts";
@@ -10,10 +11,20 @@ import { SiteShell } from "../components.tsx";
 
 export const COMMENTS_CACHE_CONTROL = "public, max-age=0, s-maxage=300";
 
-export function commentsDescriptors(postTitle: string): MetaDescriptor[] {
+export function commentsDescriptors(
+  postTitle: string,
+  postSlug: string,
+): MetaDescriptor[] {
   return [
     { title: `Comments on ${postTitle} · marfillaster · notes` },
     { name: "robots", content: "noindex" },
+    {
+      tagName: "link",
+      rel: "alternate",
+      type: "application/rss+xml",
+      title: `Comments on ${postTitle}`,
+      href: commentFeedPath(postSlug),
+    },
   ];
 }
 
@@ -325,6 +336,14 @@ export function CommentsFragment(handle: Handle<CommentsFragmentProps>) {
           commentsPath={path}
           allowReplies
         />
+        <p className="mt-4 text-xs text-muted-foreground">
+          <a
+            href={commentFeedPath(handle.props.postSlug)}
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            Follow new comments with RSS
+          </a>
+        </p>
         <CommentForm
           postSlug={handle.props.postSlug}
           replyTo={handle.props.replyTo}
